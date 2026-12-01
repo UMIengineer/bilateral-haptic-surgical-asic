@@ -8,13 +8,12 @@ Closed-loop bilateral haptic feedback ASIC (IHP 130nm SG13G2) &amp; SiPh FBG int
 
 ---
 
-## 1. Engineering Motivation & Problem Statement
+## 1. Engineering Scope & Motivation
 
-During hands-on hardware integration and system fault-finding on surgical robotic platforms and wearable telerobotics controllers, a recurring limitation stands out: **the lack of true kinesthetic force reflection back to the surgeon.**
+Precision force-feedback actuators—used in teleoperated robotics, medical haptic interfaces, and industrial force-control systems—require tight coordination between low-level sensor conditioning, deterministic safety interlocks, and closed-loop motor current regulation. 
 
-In most commercial surgical systems, surgeons rely almost entirely on visual cues (observing tissue deformation on a 3D monitor) to estimate grip and palpation forces. Microsurgical tissue interactions often involve forces below $0.1\text{ N}$—too small for human proprioception to register without amplification—while sending raw tip forces through standard software/OS communication stacks introduces milliseconds of latency and timing jitter. In bilateral teleoperation control, loop latency injects phase lag that causes haptic actuators on the surgeon's hand or shoulder exoskeleton to buzz, chatter, or become unstable at realistic force-amplification gains.
+This repository serves as a complete, end-to-end mixed-signal IC design and verification study implemented on the **IHP `SG13G2` 130nm BiCMOS Open PDK**. Rather than relying on discrete off-the-shelf boards, the project integrates a `3.3 V` sensor analog front-end, a `10-bit` SAR ADC, a synthesized `1.2 V` fixed-point haptic scaling and PI current-control DSP, a dead-time half-bridge gate pre-driver, and a parametric silicon photonics FBG readout model—practicing full schematic-to-GDSII, PVT corner, and mixed-signal co-simulation workflows.
 
-This repository documents the end-to-end architecture, transistor-level design, RTL verification, physical layout (DRC/LVS/PEX), and electro-optical co-simulation of a **dedicated mixed-signal bilateral haptic ASIC** designed to close the force-reflection loop with **sub-$10\ \mu\text{s}$ deterministic hardware latency**.
 
 ---
 
