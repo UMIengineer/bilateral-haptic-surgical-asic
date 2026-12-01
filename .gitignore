@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Simulation & Layout Build Outputs
+*.raw
+*.log
+*.vvp
+*.vcd
+*.fst
+*.spice.bak
+*.ext
+*.sim
+*.nodes
+sim_build/
+results.xml
+runs/
+*.tmp
+venv/
+eda_venv/
