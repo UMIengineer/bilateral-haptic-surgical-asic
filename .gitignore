@@ -238,3 +238,4 @@ runs/
 *.tmp
 venv/
 eda_venv/
+.DS_Store
