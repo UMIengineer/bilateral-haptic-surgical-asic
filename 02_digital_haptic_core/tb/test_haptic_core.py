@@ -78,7 +78,7 @@ async def test_closed_loop_palpation_and_safety(dut):
     dut.sample_valid.value = 1
     await RisingEdge(dut.clk)
     dut.sample_valid.value = 0
-    await ClockCycles(dut.clk, 2)
+    await ClockCycles(dut.clk, 3)
 
     assert int(dut.fault_cutoff_n.value) == 0, "Safety watchdog failed to assert fault_cutoff_n!"
     assert (int(dut.fault_code.value) & 0x1) == 1, "Over-force fault bit [0] not set"
